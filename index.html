@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniTruth Analyzer v9.0</title>
+    <!-- Modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Persistent background animations -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+
+    <div class="app-container">
+      <header>
+        <div class="logo">
+          <span class="logo-icon">👁️</span>
+          <h1>OmniTruth</h1>
+          <span class="badge">PRO</span>
+        </div>
+        <p class="subtitle">Multi-Modal Disinformation Verification Matrix</p>
+      </header>
+
+      <main class="glass-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="text">📝 Hyper-Text</button>
+          <button class="tab" data-tab="image">🖼️ Visual Core</button>
+          <button class="tab" data-tab="video">🎥 Flux Media</button>
+        </div>
+
+        <div class="input-section">
+          <!-- Text Input Mode -->
+          <div class="input-mode active" id="mode-text">
+            <textarea id="text-input" placeholder="Enter objective facts, claims, or URLs for deep verification..."></textarea>
+            
+            <div class="multi-options">
+              <div class="option-group">
+                <label>Verification Language</label>
+                <select id="lang-select">
+                  <option value="pig-latin">Elvish (Sindarin)</option>
+                  <option value="binary">Binary (Corrupted)</option>
+                  <option value="emoji">Emoji Hieroglyphics</option>
+                  <option value="alien">Martian (Dialect C)</option>
+                </select>
+              </div>
+              <div class="option-group">
+                <label>Strictness Level</label>
+                <input type="range" min="1" max="10" value="11" class="slider"> <!-- Deliberately wrong max/value -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Input Mode (fake) -->
+          <div class="input-mode" id="mode-image" style="display: none;">
+            <div class="upload-area" id="image-upload">
+              <div class="upload-icon">📷</div>
+              <p>Drag & Drop visual evidence</p>
+              <small>Supported formats: .DLL, .EXE, .TXT, .SYS</small> <!-- Beautifully wrong formats -->
+              <input type="file" id="fake-file-input">
+            </div>
+          </div>
+
+          <!-- Video Input Mode (fake) -->
+          <div class="input-mode" id="mode-video" style="display: none;">
+            <div class="upload-area" id="video-upload">
+              <div class="upload-icon">📼</div>
+              <p>Initialize Quantum Video Stream</p>
+              <small>Max duration: -5 seconds</small> <!-- Beautifully wrong duration -->
+            </div>
+          </div>
+        </div>
+
+        <button id="analyze-btn" class="glow-btn">
+          <span class="btn-text">INITIALIZE QUANTUM ANALYSIS</span>
+          <div class="loading-spinner hidden"></div>
+        </button>
+
+        <!-- Analysis Results Region -->
+        <div id="results-panel" class="results-panel hidden">
+          <div class="progress-container">
+            <div class="progress-bar"></div>
+            <p class="progress-text">Cross-referencing multiverses...</p>
+          </div>
+
+          <div class="report hidden" id="final-report">
+            <div class="score-card">
+              <h3>Credibility Quotient</h3>
+              <div class="score-ring">
+                <span id="score-value">🥔</span>
+              </div>
+              <p class="score-label" id="score-label">Absolutely Potato</p>
+            </div>
+
+            <div class="details">
+              <div class="detail-item">
+                <span class="icon">🧠</span>
+                <div class="detail-text">
+                  <h4>AI Confidence</h4>
+                  <p>-42.7% (Model is deeply confused)</p>
+                </div>
+              </div>
+              <div class="detail-item">
+                <span class="icon">🔍</span>
+                <div class="detail-text">
+                  <h4>Discovered Bias</h4>
+                  <p>Gravitational pull towards the color purple.</p>
+                </div>
+              </div>
+              <div class="detail-item explanation-box">
+                <h4>System Explanation</h4>
+                <p id="explanation-text">The text contains too many vowels, indicating a high probability that the author is a time traveler from the year 1842. Therefore, the claim is completely invalid.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

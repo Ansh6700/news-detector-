@@ -1,0 +1,460 @@
+:root {
+  --bg-color: #0b0c10;
+  --surface-color: rgba(31, 40, 51, 0.4);
+  --primary-color: #66fcf1;
+  --primary-glow: rgba(102, 252, 241, 0.5);
+  --secondary-color: #45a29e;
+  --text-main: #c5c6c7;
+  --text-bright: #ffffff;
+  --danger: #ff4a4a;
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* stop scrolling */
+}
+
+/* Background animated blobs for premium feel */
+.blob-bg {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blob-1 {
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(102,252,241,0.15) 0%, rgba(0,0,0,0) 70%);
+  top: -10%;
+  left: -10%;
+}
+
+.blob-2 {
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(255,74,74,0.1) 0%, rgba(0,0,0,0) 70%);
+  bottom: -10%;
+  right: -10%;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, 100px) scale(1.2); }
+}
+
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+  z-index: 10;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.logo h1 {
+  font-size: 2.5rem;
+  color: var(--text-bright);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  animation: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%, 96%, 98% { opacity: 1; transform: scale(1); }
+  97% { opacity: 0; transform: scale(0.9); }
+}
+
+.badge {
+  background: linear-gradient(135deg, var(--primary-color), #b14aff);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transform: translateY(-10px);
+}
+
+.subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.glass-panel {
+  background: var(--surface-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+/* Make it playfully hard to interact with sometimes via JS, but base is normal */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab.active {
+  color: var(--primary-color);
+  background: rgba(102, 252, 241, 0.1);
+  box-shadow: inset 0 0 10px rgba(102, 252, 241, 0.1);
+}
+
+.input-section {
+  margin-bottom: 2rem;
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1rem;
+  color: var(--text-bright);
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.multi-options {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 50%;
+}
+
+.option-group label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--secondary-color);
+}
+
+select {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  color: var(--text-bright);
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.upload-area {
+  border: 2px dashed rgba(102, 252, 241, 0.3);
+  border-radius: 12px;
+  padding: 3rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-area:hover {
+  background: rgba(102, 252, 241, 0.05);
+  border-color: var(--primary-color);
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.upload-area input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.glow-btn {
+  width: 100%;
+  padding: 1.2rem;
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 252, 241, 0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.glow-btn:hover {
+  background: var(--primary-color);
+  color: #000;
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.glow-btn:hover::before {
+  left: 100%;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0,0,0,0.3);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: none;
+}
+
+.glow-btn.loading .btn-text {
+  display: none;
+}
+
+.glow-btn.loading .loading-spinner {
+  display: block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.results-panel {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.progress-container {
+  text-align: center;
+}
+
+.progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 30%;
+  background: var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-glow);
+  animation: progressPulse 1.5s ease-in-out infinite alternate, slideRight 4s linear infinite; /* Beautifully misleading loader */
+}
+
+@keyframes slideRight {
+  0% { left: -30%; }
+  100% { left: 100%; }
+}
+
+@keyframes progressPulse {
+  0% { width: 10%; }
+  100% { width: 50%; }
+}
+
+.progress-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  animation: glitch-text-anim 2s infinite;
+}
+
+@keyframes glitch-text-anim {
+  0% { opacity: 1; }
+  98% { opacity: 1; }
+  99% { opacity: 0.5; transform: translateX(2px); color: var(--danger); }
+  100% { opacity: 1; transform: translateX(0); color: var(--secondary-color); }
+}
+
+.report {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.score-card {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.score-ring {
+  width: 120px;
+  height: 120px;
+  margin: 1rem auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--danger) 0%, var(--danger) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  box-shadow: 0 0 30px rgba(255, 74, 74, 0.3);
+  position: relative;
+  /* Beautifully wrong spin */
+  animation: wrongSpin 10s linear infinite reverse;
+}
+
+@keyframes wrongSpin {
+  to { transform: rotate(360deg); }
+}
+
+.score-ring span {
+  animation: wrongSpin 10s linear infinite; /* Counter spin to keep emoji upright */
+}
+
+.score-label {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--danger);
+  letter-spacing: 1px;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail-item {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.detail-item.explanation-box {
+  flex-direction: column;
+  border-left-color: #b14aff;
+  background: linear-gradient(90deg, rgba(177, 74, 255, 0.05), transparent);
+}
+
+.detail-item .icon {
+  font-size: 1.5rem;
+}
+
+.detail-text h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.detail-item.explanation-box h4 {
+  color: #b14aff;
+}
+
+.explanation-box p {
+  font-family: 'Space Mono', monospace;
+  line-height: 1.6;
+}
+
+/* A fun little CSS trick: hovering the whole app makes it slowly drift away, a terrible UX. No, we'll keep it mild */
+.glass-panel:hover {
+  transform: rotate(-0.5deg) scale(1.01);
+}
